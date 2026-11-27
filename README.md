@@ -17,7 +17,7 @@ An automated, webhook-driven AI triage pipeline built with **n8n** and **Groq LL
 
 1. **Webhook Trigger (`POST /webhook-test/aanchal-inquiry`):** Accepts incoming JSON payloads containing `customer_name` and `inquiry` fields from web forms or API clients.
 2. **Deterministic Validation Gate (`If` Node):** Checks that both `customer_name` and `inquiry` are non-empty strings before invoking the LLM—preventing wasted API tokens and catching empty or malformed payloads early.
-3. **AI Agent Node (Groq Chat Model):** Uses `llama-3.3-70b-versatile` at `temperature: 0.1` with a strict system prompt to classify inquiries into a 5-category taxonomy and output a deterministic JSON schema (`category`, `confidence`, `urgency`, `summary`).
+3. **AI Agent Node (Groq Chat Model):** Uses `qwen/qwen3.8-27b` at `temperature: 0.1` with a strict system prompt to classify inquiries into a 5-category taxonomy and output a deterministic JSON schema (`category`, `confidence`, `urgency`, `summary`).
 4. **Dual-Branch Persistence (`Code` + `Read/Write Files from Disk`):**
 
 - **Success Branch:** Strips markdown fences if present, parses the model output, attaches metadata (`status: "SUCCESS"`, ISO timestamp, original payload), and writes timestamped JSON records (`success_<timestamp>.json`) to `output/`.
