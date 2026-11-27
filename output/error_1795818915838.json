@@ -1,0 +1,6 @@
+{
+  "status": "ERROR",
+  "timestamp": "2026-11-27T22:35:15.833Z",
+  "error_reason": "Malformed or empty payload: 'customer_name' and 'inquiry' are required.",
+  "received_payload": {}
+}

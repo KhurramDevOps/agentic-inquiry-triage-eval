@@ -1,0 +1,250 @@
+{
+  "name": "Agentic_Inquiry_Triage_Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aanchal-boutique-ai",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "05931fa4-8a75-4c58-800e-07a657e5b206",
+      "name": "Webhook",
+      "webhookId": "2da979ef-993c-4bab-ae72-d2f41d1910ae"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "52f272a4-3285-43af-af68-75574852e400",
+              "leftValue": "={{ $json.body.inquiry }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "29c968da-5d40-4e97-ba9d-dd008494039b",
+              "leftValue": "={{ $json.body.customer_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1b634e1c-3282-42d0-bc83-394049b51308",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer Name: {{ $json.body.customer_name }}\nInquiry: {{ $json.body.inquiry }}",
+        "options": {
+          "systemMessage": "=You are an expert customer support triage AI for Aanchal Boutique, an apparel and custom fashion brand.\nClassify the incoming customer inquiry into EXACTLY ONE of the following five categories:\n1. \"Custom Order\" - Tailoring, bespoke bridal/party wear, custom sizing, fabric changes, or embroidery requests.\n2. \"Stock Inquiry\" - Asking about item availability, sizes in stock, restock dates, or color options.\n3. \"Shipping Status\" - Tracking numbers, delivery timelines, dispatch delays, or courier updates.\n4. \"Return & Exchange\" - Size exchanges, damaged items, refund policies, or return pickups.\n5. \"General Inquiry\" - Store hours, physical boutique address, pricing tiers, or general policy questions.\n\nRespond ONLY with a valid JSON object matching this exact schema (no markdown, no backticks, no extra text):\n{\n  \"category\": \"<One of the 5 exact categories>\",\n  \"confidence\": <float between 0.0 and 1.0>,\n  \"urgency\": \"<Low | Medium | High>\",\n  \"summary\": \"<One concise sentence summarizing the customer's need>\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        480,
+        -240
+      ],
+      "id": "51f6c763-aa89-41fa-950f-f3a51dfb0bfb",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen/qwen3.8-27b",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        464,
+        -32
+      ],
+      "id": "b8968121-6da7-4ebe-9bd4-256c68d4b626",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "YbBAaDYrLWuql3HY",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawOutput = $input.first().json.output;\nlet parsed;\ntry {\n  // Strip accidental markdown fences if present\n  const cleanJson = rawOutput.replace(/```json|```/g, '').trim();\n  parsed = JSON.parse(cleanJson);\n} catch (e) {\n  parsed = { category: \"Parse_Error\", raw: rawOutput };\n}\n\nconst record = {\n  status: \"SUCCESS\",\n  timestamp: new Date().toISOString(),\n  customer_name: $('Webhook').first().json.body.customer_name,\n  inquiry: $('Webhook').first().json.body.inquiry,\n  classification: parsed\n};\n\nreturn [{\n  json: record,\n  binary: {\n    data: {\n      data: Buffer.from(JSON.stringify(record, null, 2)).toString('base64'),\n      mimeType: 'application/json',\n      fileName: `inquiry_${Date.now()}.json`\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        -96
+      ],
+      "id": "972819a4-66e9-4df5-9db0-57f7bb8f86e9",
+      "name": "Build Success Log"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/Users/mac/agentic-inquiry-triage-eval/output/success_{{ $now.toMillis() }}.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        -96
+      ],
+      "id": "ccbb322b-937e-4847-b39b-9589a8eaaa5d",
+      "name": "Save Success JSON"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || {};\nconst errorRecord = {\n  status: \"ERROR\",\n  timestamp: new Date().toISOString(),\n  error_reason: \"Malformed or empty payload: 'customer_name' and 'inquiry' are required.\",\n  received_payload: body\n};\n\nreturn [{\n  json: errorRecord,\n  binary: {\n    data: {\n      data: Buffer.from(JSON.stringify(errorRecord, null, 2)).toString('base64'),\n      mimeType: 'application/json',\n      fileName: `error_${Date.now()}.json`\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        192
+      ],
+      "id": "76f235ed-bc43-42a2-8c21-1cef5e8421ed",
+      "name": "Build Error Log"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/Users/mac/agentic-inquiry-triage-eval/output//error_{{ $now.toMillis() }}.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        816,
+        208
+      ],
+      "id": "aa880e08-14a5-4a2a-b17b-e73668363506",
+      "name": "Save Error JSON"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Build Success Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Success Log": {
+      "main": [
+        [
+          {
+            "node": "Save Success JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Error Log": {
+      "main": [
+        [
+          {
+            "node": "Save Error JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fe85f9f5-ad34-4244-92a8-532b5efa3d6c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "266d266f4c6dd5ce02c39323e67fec11d7afd6b2de2bdae901efeecd8f7f05c0"
+  },
+  "nodeGroups": [],
+  "id": "G2yIwyz9kkQPgVes",
+  "tags": []
+}
