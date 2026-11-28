@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:37.113Z",
+  "customer_name": "Tania Chaudhry",
+  "inquiry": "Can I upgrade my existing order #AB-5102 to urgent express courier delivery?",
+  "classification": {
+    "category": "Shipping Status",
+    "confidence": 0.95,
+    "urgency": "High",
+    "summary": "Customer requests an upgrade to urgent express courier delivery for order #AB-5102."
+  }
+}

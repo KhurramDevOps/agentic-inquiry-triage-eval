@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:31.250Z",
+  "customer_name": "Rabia Javed",
+  "inquiry": "One of the buttons on my velvet shawl arrived broken. Can I return it for a replacement?",
+  "classification": {
+    "category": "Return & Exchange",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer is requesting a replacement for a velvet shawl that arrived with a broken button."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:35.735Z",
+  "customer_name": "Bushra Farooq",
+  "inquiry": "Will the royal blue raw silk kurta set be restocked in XL before next month?",
+  "classification": {
+    "category": "Stock Inquiry",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer is asking if a specific royal blue raw silk kurta set will be restocked in size XL before next month."
+  }
+}

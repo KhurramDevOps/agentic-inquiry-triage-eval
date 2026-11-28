@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:21.492Z",
+  "customer_name": "Zainab Tariq",
+  "inquiry": "Is the Ivory Chiffon Festive Kurti available in Medium size right now?",
+  "classification": {
+    "category": "Stock Inquiry",
+    "confidence": 0.98,
+    "urgency": "Low",
+    "summary": "Customer is asking about the current availability of a specific size for the Ivory Chiffon Festive Kurti."
+  }
+}

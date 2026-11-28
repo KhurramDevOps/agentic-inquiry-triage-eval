@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:24.328Z",
+  "customer_name": "Sana Ahmed",
+  "inquiry": "The trousers I received are too tight. How do I exchange them for a Large?",
+  "classification": {
+    "category": "Return & Exchange",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer requests an exchange for a larger size due to the received trousers being too tight."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:28.503Z",
+  "customer_name": "Sadia Siddiqui",
+  "inquiry": "Do you have the pastel organza saree in dusty pink or only in mint green?",
+  "classification": {
+    "category": "Stock Inquiry",
+    "confidence": 0.98,
+    "urgency": "Low",
+    "summary": "Customer is asking about the color availability of the pastel organza saree."
+  }
+}

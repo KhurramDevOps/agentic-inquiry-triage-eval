@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:32.980Z",
+  "customer_name": "Kiran Shah",
+  "inquiry": "Where is your flagship store located in Lahore, and do I need an appointment?",
+  "classification": {
+    "category": "General Inquiry",
+    "confidence": 0.98,
+    "urgency": "Low",
+    "summary": "Customer is asking for the physical address of the flagship store in Lahore and whether an appointment is required for a visit."
+  }
+}

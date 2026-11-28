@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:41.556Z",
+  "customer_name": "Nida Aslam",
+  "inquiry": "Please customize the neckline of the maroon gharara to a boat neck and add pearl edging.",
+  "classification": {
+    "category": "Custom Order",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer requests a neckline modification to a boat neck and pearl edging on a maroon gharara."
+  }
+}

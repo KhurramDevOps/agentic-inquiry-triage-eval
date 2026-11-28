@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:44.334Z",
+  "customer_name": " Farah Zubair",
+  "inquiry": "I received an SMS saying delivery was attempted today, how do I reschedule with the rider?",
+  "classification": {
+    "category": "Shipping Status",
+    "confidence": 0.98,
+    "urgency": "High",
+    "summary": "Customer is requesting to reschedule a failed delivery attempt with the courier rider."
+  }
+}

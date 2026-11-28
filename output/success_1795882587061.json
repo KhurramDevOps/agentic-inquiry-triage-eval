@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:27.060Z",
+  "customer_name": "Mahnoor Raza",
+  "inquiry": "I want the Crimson Silk Anarkali shortened by 3 inches and sleeves changed to full length.",
+  "classification": {
+    "category": "Custom Order",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer requests specific alterations to shorten the length and extend the sleeves of a Crimson Silk Anarkali."
+  }
+}

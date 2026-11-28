@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:34.353Z",
+  "customer_name": "Amna Sheikh",
+  "inquiry": "Can your tailors replicate a bridal sharara design if I share reference photos and my measurements?",
+  "classification": {
+    "category": "Custom Order",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer is requesting a bespoke bridal sharara based on reference photos and personal measurements."
+  }
+}

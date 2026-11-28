@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:47.190Z",
+  "customer_name": "Mehwish Ali",
+  "inquiry": "Do you have a wholesale catalog or bridal styling consultation packages?",
+  "classification": {
+    "category": "General Inquiry",
+    "confidence": 0.95,
+    "urgency": "Low",
+    "summary": "Customer is inquiring about the availability of a wholesale catalog and bridal styling consultation packages."
+  }
+}

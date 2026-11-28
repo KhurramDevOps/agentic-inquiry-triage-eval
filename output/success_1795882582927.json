@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:22.925Z",
+  "customer_name": "Hira Malik",
+  "inquiry": "I placed order #AB-4920 four days ago. Has my parcel been dispatched yet?",
+  "classification": {
+    "category": "Shipping Status",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer is asking for the dispatch status of order #AB-4920 placed four days ago."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:39.924Z",
+  "customer_name": "Iqra Nadeem",
+  "inquiry": "Do you offer international shipping to the UK and what are the standard charges?",
+  "classification": {
+    "category": "General Inquiry",
+    "confidence": 0.95,
+    "urgency": "Low",
+    "summary": "Customer is asking about international shipping availability to the UK and associated costs."
+  }
+}

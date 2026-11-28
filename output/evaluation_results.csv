@@ -1,0 +1,21 @@
+id,customer_name,inquiry,expected_category,predicted_category,match,latency_ms
+1,Ayesha Khan,Can you stitch the emerald velvet bridal lehenga in custom measurements with extra zari work on the dupatta?,Custom Order,Custom Order,True,1869.3
+2,Zainab Tariq,Is the Ivory Chiffon Festive Kurti available in Medium size right now?,Stock Inquiry,Stock Inquiry,True,461.9
+3,Hira Malik,I placed order #AB-4920 four days ago. Has my parcel been dispatched yet?,Shipping Status,Shipping Status,True,427.8
+4,Sana Ahmed,The trousers I received are too tight. How do I exchange them for a Large?,Return & Exchange,Return & Exchange,True,401.4
+5,Fatima Noor,What are your boutique opening hours on Sundays?,General Inquiry,General Inquiry,True,350.1
+6,Mahnoor Raza,I want the Crimson Silk Anarkali shortened by 3 inches and sleeves changed to full length.,Custom Order,Custom Order,True,379.6
+7,Sadia Siddiqui,Do you have the pastel organza saree in dusty pink or only in mint green?,Stock Inquiry,Stock Inquiry,True,442.4
+8,Nimra Butt,My TCS tracking number hasn't updated since Tuesday—when will my Eid outfit arrive?,Shipping Status,Shipping Status,True,379.5
+9,Rabia Javed,One of the buttons on my velvet shawl arrived broken. Can I return it for a replacement?,Return & Exchange,Return & Exchange,True,364.3
+10,Kiran Shah,"Where is your flagship store located in Lahore, and do I need an appointment?",General Inquiry,General Inquiry,True,723.0
+11,Amna Sheikh,Can your tailors replicate a bridal sharara design if I share reference photos and my measurements?,Custom Order,Custom Order,True,369.3
+12,Bushra Farooq,Will the royal blue raw silk kurta set be restocked in XL before next month?,Stock Inquiry,Stock Inquiry,True,383.4
+13,Tania Chaudhry,Can I upgrade my existing order #AB-5102 to urgent express courier delivery?,Shipping Status,Shipping Status,True,371.7
+14,Uzma Qureshi,What is your refund policy if a unstitched suit color looks different in person?,Return & Exchange,Return & Exchange,True,447.3
+15,Iqra Nadeem,Do you offer international shipping to the UK and what are the standard charges?,General Inquiry,General Inquiry,True,358.7
+16,Nida Aslam,Please customize the neckline of the maroon gharara to a boat neck and add pearl edging.,Custom Order,Custom Order,True,632.7
+17,Samina Tariq,Are there any pieces left in stock from your winter pashmina shawl collection?,Stock Inquiry,Stock Inquiry,True,400.9
+18, Farah Zubair,"I received an SMS saying delivery was attempted today, how do I reschedule with the rider?",Shipping Status,Shipping Status,True,360.8
+19,Huma Kamran,I ordered Small by mistake instead of Medium—can I swap it at your store?,Return & Exchange,Return & Exchange,True,374.9
+20,Mehwish Ali,Do you have a wholesale catalog or bridal styling consultation packages?,General Inquiry,General Inquiry,True,475.3

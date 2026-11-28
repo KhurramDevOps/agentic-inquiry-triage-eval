@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:20.013Z",
+  "customer_name": "Ayesha Khan",
+  "inquiry": "Can you stitch the emerald velvet bridal lehenga in custom measurements with extra zari work on the dupatta?",
+  "classification": {
+    "category": "Custom Order",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer requests a custom-stitched emerald velvet bridal lehenga with specific measurements and additional zari embroidery on the dupatta."
+  }
+}

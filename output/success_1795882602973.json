@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:42.971Z",
+  "customer_name": "Samina Tariq",
+  "inquiry": "Are there any pieces left in stock from your winter pashmina shawl collection?",
+  "classification": {
+    "category": "Stock Inquiry",
+    "confidence": 0.98,
+    "urgency": "Low",
+    "summary": "Customer is asking about the availability of items from the winter pashmina shawl collection."
+  }
+}

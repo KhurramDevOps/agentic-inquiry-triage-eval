@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:29.884Z",
+  "customer_name": "Nimra Butt",
+  "inquiry": "My TCS tracking number hasn't updated since Tuesday—when will my Eid outfit arrive?",
+  "classification": {
+    "category": "Shipping Status",
+    "confidence": 0.98,
+    "urgency": "High",
+    "summary": "Customer is reporting a stalled tracking update for their Eid outfit and requesting a delivery timeline."
+  }
+}

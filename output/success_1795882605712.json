@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:45.711Z",
+  "customer_name": "Huma Kamran",
+  "inquiry": "I ordered Small by mistake instead of Medium—can I swap it at your store?",
+  "classification": {
+    "category": "Return & Exchange",
+    "confidence": 0.98,
+    "urgency": "Medium",
+    "summary": "Customer requests a size exchange from Small to Medium at the physical store."
+  }
+}

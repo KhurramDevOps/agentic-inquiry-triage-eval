@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:25.679Z",
+  "customer_name": "Fatima Noor",
+  "inquiry": "What are your boutique opening hours on Sundays?",
+  "classification": {
+    "category": "General Inquiry",
+    "confidence": 1,
+    "urgency": "Low",
+    "summary": "Customer is asking for the boutique's operating hours on Sundays."
+  }
+}

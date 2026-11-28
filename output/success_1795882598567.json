@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-11-28T16:16:38.565Z",
+  "customer_name": "Uzma Qureshi",
+  "inquiry": "What is your refund policy if a unstitched suit color looks different in person?",
+  "classification": {
+    "category": "Return & Exchange",
+    "confidence": 0.95,
+    "urgency": "Low",
+    "summary": "Customer is asking about the refund policy for an unstitched suit where the color differs from expectations."
+  }
+}
