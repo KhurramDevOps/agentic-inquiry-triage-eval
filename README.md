@@ -15,7 +15,7 @@ An automated, webhook-driven AI triage pipeline built with **n8n** and **Groq LL
 
 ### Key Components
 
-1. **Webhook Trigger (`POST /webhook-test/aanchal-inquiry`):** Accepts incoming JSON payloads containing `customer_name` and `inquiry` fields from web forms or API clients.
+1. **Webhook Trigger (`POST /webhook-test/aanchal-boutique-ai`):** Accepts incoming JSON payloads containing `customer_name` and `inquiry` fields from web forms or API clients.
 2. **Deterministic Validation Gate (`If` Node):** Checks that both `customer_name` and `inquiry` are non-empty strings before invoking the LLM—preventing wasted API tokens and catching empty or malformed payloads early.
 3. **AI Agent Node (Groq Chat Model):** Uses `qwen/qwen3.8-27b` at `temperature: 0.1` with a strict system prompt to classify inquiries into a 5-category taxonomy and output a deterministic JSON schema (`category`, `confidence`, `urgency`, `summary`).
 4. **Dual-Branch Persistence (`Code` + `Read/Write Files from Disk`):**
@@ -72,14 +72,14 @@ N8N_RESTRICT_FILE_ACCESS_TO="\$PWD/output" npx n8n
 1. Open `http://localhost:5678` in your browser.
 2. Click **Add Workflow** → **Import from File** and select `Agentic_Inquiry_Triage_Pipeline.json`.
 3. Open the **Groq Chat Model** sub-node and add your Groq API credentials.
-4. Update the file path in both **Save Success JSON** and **Save Error JSON** nodes to match your local `output/` directory path.
+4. **Important (Hardcoded Local Paths):** Both **Save Success JSON** and **Save Error JSON** currently reference `/Users/mac/agentic-inquiry-triage-eval/output/...` — update the file path in **both** nodes to match your own local directory before running.
 
 ### 3. Test via `curl` or Postman
 
 **Valid Payload Test:**
 
 ```bash
-curl -X POST http://localhost:5678/webhook-test/aanchal-inquiry \
+curl -X POST http://localhost:5678/webhook-test/aanchal-boutique-ai \
   -H "Content-Type: application/json" \
   -d '{"customer_name": "Ayesha Khan", "inquiry": "Can you stitch the emerald velvet bridal lehenga in custom measurements with extra zari work?"}'
 
@@ -88,7 +88,7 @@ curl -X POST http://localhost:5678/webhook-test/aanchal-inquiry \
 **Malformed Payload Test (Triggers Error Branch):**
 
 ```bash
-curl -X POST http://localhost:5678/webhook-test/aanchal-inquiry \
+curl -X POST http://localhost:5678/webhook-test/aanchal-boutique-ai \
   -H "Content-Type: application/json" \
   -d '{}'
 
