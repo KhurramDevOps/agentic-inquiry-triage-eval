@@ -133,6 +133,7 @@ def run_evaluation():
     print(f"Accuracy: {accuracy:.1f}%")
     print(f"Mismatch log saved to: {MISMATCH_LOG_PATH}")
     print("=" * 55)
+    print(f"RUN SUMMARY | Dataset: {DATASET_PATH} | Total: {total} | Correct: {correct} | Accuracy: {accuracy:.1f}%")
 
 
 if __name__ == "__main__":
