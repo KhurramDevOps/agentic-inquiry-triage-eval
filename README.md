@@ -1,6 +1,8 @@
 # Agentic Inquiry Triage & Evaluation Pipeline
 
-An automated, webhook-driven AI triage pipeline built with **n8n** and **Groq LLM inference** to ingest, validate, classify, and log incoming customer support inquiries. Designed initially for high-volume retail operations (**Aanchal Boutique**), the architecture eliminates manual triage bottlenecks by routing valid requests into structured JSON classification logs while isolating malformed inputs into a dedicated error-handling branch.
+An automated, webhook-driven AI triage pipeline built with **n8n** and **Groq LLM inference** to ingest, validate, classify, and log incoming customer support inquiries for **Aanchal Boutique**. The system eliminates manual triage bottlenecks by routing valid requests into structured JSON classification logs while isolating malformed or oversized inputs into a dedicated error-handling branch.
+
+* **2-Minute End-to-End Demo Video:** [Watch Demo on Google Drive](https://drive.google.com/file/d/17tojHSOrG4huQhx0wtqIt7IaQ5ByHeEH/view?usp=sharing)
 
 ---
 
@@ -16,11 +18,16 @@ An automated, webhook-driven AI triage pipeline built with **n8n** and **Groq LL
 ### Key Components
 
 1. **Webhook Trigger (`POST /webhook/aanchal-boutique-ai`):** Accepts incoming JSON payloads containing `customer_name` and `inquiry` fields from web forms or API clients.
-2. **Deterministic Validation Gate (`If` Node):** Checks that both `customer_name` and `inquiry` are non-empty strings before invoking the LLM—preventing wasted API tokens and catching empty or malformed payloads early.
+2. **Input Sanitization & Validation Gate (`If` Node):** Enforces three deterministic checks before invoking the LLM:
+* `customer_name` is non-empty
+* `inquiry` is non-empty
+* `inquiry.length <= 500` characters (blocks oversized payloads, prompt-injection padding, and token exhaustion attacks)
+
+
 3. **AI Agent Node (Groq Chat Model):** Uses `qwen/qwen3.8-27b` at `temperature: 0.1` with a strict system prompt to classify inquiries into a 5-category taxonomy and output a deterministic JSON schema (`category`, `confidence`, `urgency`, `summary`).
 4. **Dual-Branch Persistence (`Code` + `Read/Write Files from Disk`):**
 * **Success Branch:** Strips markdown fences if present, parses the model output, attaches metadata (`status: "SUCCESS"`, ISO timestamp, original payload), and writes timestamped JSON records (`success_<timestamp>.json`) to `output/`.
-* **Error Branch:** Captures invalid or missing fields, logs the rejection reason (`status: "ERROR"`), and writes diagnostic JSON records (`error_<timestamp>.json`) to `output/`.
+* **Error Branch:** Captures missing fields or inquiries exceeding 500 characters, logs the rejection reason (`status: "ERROR"`), and writes diagnostic JSON records (`error_<timestamp>.json`) to `output/`.
 
 
 
@@ -42,7 +49,7 @@ An automated, webhook-driven AI triage pipeline built with **n8n** and **Groq LL
 
 ```text
 agentic-inquiry-triage-eval/
-├── Agentic_Inquiry_Triage_Pipeline.json   # Exported n8n workflow definition
+├── Agentic_Inquiry_Triage_Pipeline.json   # Exported n8n workflow definition (with 500-char gate)
 ├── data/
 │   └── eval_dataset.csv                   # 20-sample synthetic ground-truth evaluation dataset
 ├── evaluate.py                            # Automated Python evaluation & mismatch logging harness
@@ -50,21 +57,53 @@ agentic-inquiry-triage-eval/
 ├── output/                                # Timestamped JSON logs & evaluation_results.csv
 ├── test_result_screenshots/               # Visual proof of n8n execution, Postman & eval runs
 ├── requirements.txt                       # Python dependencies (pandas, requests)
-└── README.md                              # Project documentation & setup guide
+└── README.md                              # Project handover, deployment & safety documentation
 
 ```
 
 ---
 
-## Local Setup & Execution (n8n Workflow)
+## Hosting & Deployment Guide (Handover Instructions)
 
 ### Prerequisites
 
-* **Node.js** (v18+ recommended) & **Python** (v3.10+ recommended)
-* **Groq API Key** (free tier from [console.groq.com](https://console.groq.com))
-* **Postman** (or `curl`) for single-request webhook testing
+* **Docker** (recommended for production hosting) or **Node.js** (v18+ for local development)
+* **Python** (v3.10+)
+* **Groq API Key** from [console.groq.com](https://console.groq.com)
 
-### 1. Start n8n with Local Output Directory Access
+### Option A: Production Self-Hosting with Docker (Recommended)
+
+1. **Clone the repository and prepare the local output directory:**
+```bash
+git clone [https://github.com/KhurramDev0ps/agentic-inquiry-triage-eval.git](https://github.com/KhurramDev0ps/agentic-inquiry-triage-eval.git)
+cd agentic-inquiry-triage-eval
+mkdir -p output
+
+```
+
+
+2. **Start n8n with persistent storage and restricted file-system access:**
+```bash
+docker run -d --name aanchal-n8n \
+  -p 5678:5678 \
+  -e N8N_RESTRICT_FILE_ACCESS_TO="/files" \
+  -e N8N_WEBHOOK_URL="http://localhost:5678/" \
+  -v n8n_data:/home/node/.n8n \
+  -v "\$PWD/output:/files" \
+  n8nio/n8n:stable
+
+```
+
+
+3. **Import & Configure the Workflow:**
+* Open `http://localhost:5678`, create the owner account, and import `Agentic_Inquiry_Triage_Pipeline.json`.
+* Open **Groq Chat Model** and attach your Groq API credential.
+* Update the output file paths in **Save Success JSON** and **Save Error JSON** from `/Users/mac/agentic-inquiry-triage-eval/output/...` to `/files/success_{{ $now.toMillis() }}.json` and `/files/error_{{ $now.toMillis() }}.json`.
+* Toggle the workflow **Active / Publish** to enable `POST /webhook/aanchal-boutique-ai`.
+
+
+
+### Option B: Local Development Setup (`npx`)
 
 ```bash
 git clone [https://github.com/KhurramDev0ps/agentic-inquiry-triage-eval.git](https://github.com/KhurramDev0ps/agentic-inquiry-triage-eval.git)
@@ -74,41 +113,9 @@ N8N_RESTRICT_FILE_ACCESS_TO="\$PWD/output" npx n8n
 
 ```
 
-### 2. Import & Configure Workflow
+*(Update **Save Success JSON** and **Save Error JSON** to point to your local `$PWD/output/` directory before activating the workflow.)*
 
-1. Open `http://localhost:5678` in your browser.
-2. Click **Add Workflow** → **Import from File** and select `Agentic_Inquiry_Triage_Pipeline.json`.
-3. Open the **Groq Chat Model** sub-node and add your Groq API credentials.
-4. **Important (Hardcoded Local Paths):** Both **Save Success JSON** and **Save Error JSON** currently reference `/Users/mac/agentic-inquiry-triage-eval/output/...` — update the file path in **both** nodes to match your own local directory before running.
-5. Toggle the workflow **Active / Publish** so the production webhook (`POST /webhook/aanchal-boutique-ai`) is ready for batch requests.
-
-### 3. Single-Request Test via `curl` or Postman
-
-**Valid Payload Test:**
-
-```bash
-curl -X POST http://localhost:5678/webhook/aanchal-boutique-ai \
-  -H "Content-Type: application/json" \
-  -d '{"customer_name": "Ayesha Khan", "inquiry": "Can you stitch the emerald velvet bridal lehenga in custom measurements with extra zari work?"}'
-
-```
-
-**Malformed Payload Test (Triggers Error Branch):**
-
-```bash
-curl -X POST http://localhost:5678/webhook/aanchal-boutique-ai \
-  -H "Content-Type: application/json" \
-  -d '{}'
-
-```
-
----
-
-## Automated Evaluation Harness (Task 2)
-
-To benchmark classification accuracy and latency deterministically, `evaluate.py` iterates through all 20 synthetic customer inquiries in `data/eval_dataset.csv`, sends each payload to the active n8n webhook (`POST /webhook/aanchal-boutique-ai`), compares the predicted category against `expected_category`, and outputs `mismatches.log` plus `output/evaluation_results.csv`.
-
-### Running the Evaluation Suite
+### Running the Automated Evaluation Harness
 
 ```bash
 python3 -m venv .venv
@@ -118,28 +125,30 @@ python3 evaluate.py
 
 ```
 
-### Benchmark Results
+---
 
-* **Dataset Size:** 20 synthetic customer inquiries (4 per category across all 5 classes)
-* **Classification Accuracy:** **100.0% (20/20 matched)**
-* **Mismatches Recorded:** `0` (verified in `mismatches.log`)
-* **End-to-End Latency:** ~350 ms – 635 ms per webhook request via Groq (`qwen/qwen3.8-27b`, `temperature: 0.1`)
+## AI Limitations, Hallucination Risks & "Do Not Use" Policy
+
+### 1. Hallucination Tendency on Rare or Uncatalogued Boutique Items
+
+* **Root Cause:** The classification agent (`qwen/qwen3.8-27b`) operates purely on natural-language classification prompts and has **no live connection** to Aanchal Boutique's ERP, inventory database, or SKU catalog.
+* **Observed Behavior:** When customers inquire about rare, heritage, discontinued, or uncatalogued boutique items (e.g., *"pure Banarasi kimkhab jamawar gharara with antique mukesh work"*), the model still assigns a category with a high self-reported `confidence` score (`0.90+`) and summarizes the request as a standard boutique item rather than flagging that the product cannot be verified.
+* **Mitigation:** Treat `confidence` strictly as a **routing signal**, never as factual verification of product existence, fabric availability, or pricing.
+
+### 2. Explicit "Do Not Use" Boundaries
+
+* **Do Not Use for Automated Stock or Price Commitments:** Never expose the raw LLM output directly to customers as confirmation that a rare or custom item is in stock or available at a specific price.
+* **Do Not Use for Autonomous Refunds or Financial Approvals:** All `Return & Exchange` and `Custom Order` outputs must be reviewed by human staff before issuing refunds, payment links, or tailoring guarantees.
+* **Do Not Use for Sensitive PII or Payment Data:** Do not send credit card numbers, national IDs, or medical/sensitive personal details through this webhook; payloads are persisted in plain-text JSON logs under `output/`.
+* **Do Not Bypass the 500-Character Sanitization Limit:** Raising or removing the `inquiry.length <= 500` guard exposes the Groq endpoint to token exhaustion and oversized prompt-injection payloads.
 
 ---
 
-## Verification & Test Summary
+## Verification & Evaluation Summary
 
-* **Task 1 (Pipeline & Routing):** Verified 5/5 category classifications and deterministic `If` gate error branching (`{}` and empty inquiry payloads) in Postman.
-* **Task 2 (Evaluation Harness):** Executed automated 20-case batch evaluation (`evaluate.py`), achieving **100.0% accuracy** with zero mismatches logged in `mismatches.log`.
-* **Visual Proof:** Execution logs, Postman responses, and terminal benchmark summaries are archived in `test_result_screenshots/`.
-
----
-
-## Roadmap
-
-* **Task 1 (Completed):** Webhook ingestion, deterministic input validation, Groq AI Agent classification, and dual-branch JSON logging.
-* **Task 2 (Completed):** 20-sample synthetic evaluation dataset (`CSV`) and automated Python accuracy/latency scoring harness (`evaluate.py` + `mismatches.log`).
-* **Task 3 (Upcoming):** Production hardening, retry handling, and deployment safety guidelines.
+* **Task 1 (Pipeline & Dual-Branch Routing):** Verified 5/5 category classifications and deterministic `If` gate error branching in Postman.
+* **Task 2 (Evaluation Harness):** Executed automated 20-case batch evaluation (`evaluate.py` against `data/eval_dataset.csv`), achieving **100.0% accuracy (20/20 matched)** with `0` mismatches in `mismatches.log` (~350–635 ms latency per request).
+* **Task 3 (Security Hardening & Handover):** Verified rejection of `>500`-character payloads into `error_*.json` without LLM invocation, documented AI hallucination boundaries, and published the [2-Minute Demo Video](https://drive.google.com/file/d/17tojHSOrG4huQhx0wtqIt7IaQ5ByHeEH/view?usp=sharing).
 
 ---
 
