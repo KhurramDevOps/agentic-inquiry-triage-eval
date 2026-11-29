@@ -47,6 +47,15 @@
                 "operation": "notEmpty",
                 "singleValue": true
               }
+            },
+            {
+              "id": "f61edbd3-0441-4568-b820-dc9e77c5a79b",
+              "leftValue": "={{ $json.body.inquiry.length }}",
+              "rightValue": 500,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
             }
           ],
           "combinator": "and"
@@ -131,7 +140,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const body = $input.first().json.body || {};\nconst errorRecord = {\n  status: \"ERROR\",\n  timestamp: new Date().toISOString(),\n  error_reason: \"Malformed or empty payload: 'customer_name' and 'inquiry' are required.\",\n  received_payload: body\n};\n\nreturn [{\n  json: errorRecord,\n  binary: {\n    data: {\n      data: Buffer.from(JSON.stringify(errorRecord, null, 2)).toString('base64'),\n      mimeType: 'application/json',\n      fileName: `error_${Date.now()}.json`\n    }\n  }\n}];"
+        "jsCode": "const body = $input.first().json.body || {};\nconst errorRecord = {\n  status: \"ERROR\",\n  timestamp: new Date().toISOString(),\nerror_reason: \"Validation failed: 'customer_name' and 'inquiry' are required, and 'inquiry' must be <= 500 characters.\",\n  received_payload: body\n};\n\nreturn [{\n  json: errorRecord,\n  binary: {\n    data: {\n      data: Buffer.from(JSON.stringify(errorRecord, null, 2)).toString('base64'),\n      mimeType: 'application/json',\n      fileName: `error_${Date.now()}.json`\n    }\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -234,12 +243,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "fe85f9f5-ad34-4244-92a8-532b5efa3d6c",
+  "versionId": "46e1f0f4-b91e-4473-9685-b712c512cf71",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "266d266f4c6dd5ce02c39323e67fec11d7afd6b2de2bdae901efeecd8f7f05c0"
